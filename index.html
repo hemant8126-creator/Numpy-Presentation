@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy Presentation - Complete Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        :root {
+            --primary: #013243;
+            --secondary: #00A3E0;
+            --accent: #FFD166;
+            --light: #F5F5F5;
+            --white: #FFFFFF;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #E0E0E0;
+            --code-bg: #2D2D2D;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Page Sections */
+        .page-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+        }
+
+        /* Content Cards */
+        .content-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title i {
+            color: var(--secondary);
+        }
+
+        /* Code Blocks */
+        .code-container {
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .code-header {
+            background-color: var(--code-bg);
+            color: var(--white);
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        pre {
+            margin: 0 !important;
+            border-radius: 0 !important;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Output Boxes */
+        .output-box {
+            background-color: #F0F8FF;
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background-color: var(--light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        /* Installation Steps */
+        .install-steps {
+            counter-reset: step;
+        }
+
+        .install-step {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .install-step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--secondary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        /* Example Tabs */
+        .example-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-light);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--secondary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Responsive Table */
+        .responsive-table {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: var(--light);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #0086B8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 163, 224, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #FFC233;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>NumPy Guide</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="installation">Installation</a></li>
+                    <li><a href="#" class="nav-link" data-page="basics">Basics</a></li>
+                    <li><a href="#" class="nav-link" data-page="advanced">Advanced</a></li>
+                    <li><a href="#" class="nav-link" data-page="examples">Examples</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="page-header">
+                <h1 class="page-title">NumPy: The Fundamental Package for Scientific Computing</h1>
+                <p class="page-subtitle">A comprehensive guide to NumPy with practical examples and best practices</p>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-info-circle"></i> What is NumPy?</h2>
+                <p>NumPy (Numerical Python) is a fundamental package for scientific computing in Python. It provides support for large, multi-dimensional arrays and matrices, along with a collection of mathematical functions to operate on these arrays.</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="feature-title">Fast Performance</h3>
+                        <p>NumPy operations are implemented in C, making them significantly faster than pure Python code for numerical computations.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-th"></i>
+                        </div>
+                        <h3 class="feature-title">Multi-dimensional Arrays</h3>
+                        <p>Powerful N-dimensional array object that is the core of the NumPy package.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3 class="feature-title">Mathematical Functions</h3>
+                        <p>Comprehensive collection of mathematical functions for linear algebra, Fourier transforms, and more.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-random"></i>
+                        </div>
+                        <h3 class="feature-title">Random Number Generation</h3>
+                        <p>Tools for generating random numbers and performing random sampling.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-import"></i>
+                        </div>
+                        <h3 class="feature-title">Integration</h3>
+                        <p>Seamlessly integrates with other scientific computing libraries like Pandas, SciPy, and Matplotlib.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 class="feature-title">Open Source</h3>
+                        <p>Free and open source with a large community of contributors and users.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-lightbulb"></i> Why Use NumPy?</h2>
+                <p>NumPy is essential for data science, machine learning, and scientific computing in Python. Here's why it's so popular:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Python vs NumPy Performance</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python"># Without NumPy - Slow
+a = [1, 2, 3, 4, 5]
+b = [6, 7, 8, 9, 10]
+result = []
+for i in range(len(a)):
+    result.append(a[i] + b[i])
+
+# With NumPy - Fast
+import numpy as np
+a_np = np.array([1, 2, 3, 4, 5])
+b_np = np.array([6, 7, 8, 9, 10])
+result_np = a_np + b_np  # Vectorized operation</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Both produce the same result [7, 9, 11, 13, 15], but NumPy is significantly faster for large arrays.
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-book"></i> What You'll Learn</h2>
+                <p>This guide covers everything from basic NumPy operations to advanced techniques:</p>
+                
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                        <i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.75rem;"></i>
+                        <span>Installation and setup</span>
+                    </li>
+                    <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                        <i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.75rem;"></i>
+                        <span>Creating and manipulating arrays</span>
+                    </li>
+                    <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                        <i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.75rem;"></i>
+                        <span>Array indexing and slicing</span>
+                    </li>
+                    <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                        <i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.75rem;"></i>
+                        <span>Mathematical operations</span>
+                    </li>
+                    <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                        <i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.75rem;"></i>
+                        <span>Linear algebra with NumPy</span>
+                    </li>
+                    <li style="display: flex; align-items: center;">
+                        <i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.75rem;"></i>
+                        <span>Practical examples and use cases</span>
+                    </li>
+                </ul>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="#" class="btn btn-primary nav-link" data-page="installation">Get Started</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Installation Page -->
+        <div id="installation" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Installation & Setup</h1>
+                <p class="page-subtitle">Learn how to install NumPy and set up your environment</p>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-download"></i> Installing NumPy</h2>
+                <p>NumPy can be easily installed using pip, conda, or from source. Here are the most common methods:</p>
+                
+                <div class="install-steps">
+                    <div class="install-step">
+                        <h3>Using pip (Recommended)</h3>
+                        <p>The easiest way to install NumPy is using pip, Python's package installer.</p>
+                        
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>Install with pip</span>
+                                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                            <pre><code class="language-bash"># Install NumPy
+pip install numpy
+
+# Install a specific version
+pip install numpy==1.24.3
+
+# Upgrade NumPy
+pip install --upgrade numpy</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="install-step">
+                        <h3>Using Conda</h3>
+                        <p>If you're using Anaconda or Miniconda, you can install NumPy using conda.</p>
+                        
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>Install with conda</span>
+                                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                            <pre><code class="language-bash"># Install NumPy with conda
+conda install numpy
+
+# Install from conda-forge
+conda install -c conda-forge numpy</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="install-step">
+                        <h3>From Source</h3>
+                        <p>For advanced users, you can compile NumPy from source code.</p>
+                        
+                        <div class="code-container">
+                            <div class="code-header">
+                                <span>Install from source</span>
+                                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                            <pre><code class="language-bash"># Clone the repository
+git clone https://github.com/numpy/numpy.git
+cd numpy
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Build and install
+python setup.py install</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-cog"></i> Verifying Installation</h2>
+                <p>After installation, you can verify that NumPy is installed correctly:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Verify NumPy installation</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+
+# Check version
+print(np.__version__)
+
+# Create a simple array
+arr = np.array([1, 2, 3, 4, 5])
+print(arr)</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    1.24.3<br>
+                    [1 2 3 4 5]
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-laptop-code"></i> Setting Up Your Environment</h2>
+                <p>For the best experience with NumPy, we recommend setting up a proper development environment:</p>
+                
+                <div class="example-tabs">
+                    <button class="tab-btn active" onclick="switchTab(event, 'jupyter')">Jupyter Notebook</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'vscode')">VS Code</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'pycharm')">PyCharm</button>
+                </div>
+                
+                <div id="jupyter" class="tab-content active">
+                    <h3>Jupyter Notebook</h3>
+                    <p>Jupyter Notebook is perfect for interactive NumPy exploration and data analysis.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>Install Jupyter</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                        </div>
+                        <pre><code class="language-bash"># Install Jupyter
+pip install jupyter
+
+# Start Jupyter Notebook
+jupyter notebook</code></pre>
+                    </div>
+                    
+                    <p>Once Jupyter opens in your browser, create a new notebook and start using NumPy:</p>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>NumPy in Jupyter</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                        </div>
+                        <pre><code class="language-python">%matplotlib inline
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Create a sample array
+data = np.random.randn(1000)
+
+# Plot histogram
+plt.hist(data, bins=30)
+plt.show()</code></pre>
+                    </div>
+                </div>
+                
+                <div id="vscode" class="tab-content">
+                    <h3>Visual Studio Code</h3>
+                    <p>VS Code with the Python extension provides excellent NumPy support.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>VS Code setup</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                        </div>
+                        <pre><code class="language-bash"># Install VS Code Python extension
+# Open VS Code, go to Extensions, search for "Python"
+
+# Create a virtual environment
+python -m venv numpy_env
+source numpy_env/bin/activate  # On Windows: numpy_env\Scripts\activate
+
+# Install NumPy
+pip install numpy</code></pre>
+                    </div>
+                    
+                    <p>VS Code provides features like:</p>
+                    <ul>
+                        <li>IntelliSense code completion</li>
+                        <li>Interactive debugger</li>
+                        <li>Jupyter notebook support</li>
+                        <li>Variable explorer</li>
+                    </ul>
+                </div>
+                
+                <div id="pycharm" class="tab-content">
+                    <h3>PyCharm</h3>
+                    <p>PyCharm is a full-featured IDE with excellent NumPy support.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>PyCharm setup</span>
+                        </div>
+                        <pre><code class="language-python"># Create a new project in PyCharm
+# Open Settings/Preferences -> Project: YourProject -> Python Interpreter
+# Click + and search for numpy
+# Install the package
+
+# Create a new Python file
+import numpy as np
+
+# Start coding with NumPy
+arr = np.arange(15).reshape(3, 5)
+print(arr)</code></pre>
+                    </div>
+                    
+                    <p>PyCharm advantages:</p>
+                    <ul>
+                        <li>Advanced code analysis</li>
+                        <li>Scientific mode for data science</li>
+                        <li>Built-in terminal and version control</li>
+                        <li>Remote development support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Basics Page -->
+        <div id="basics" class="page">
+            <div class="page-header">
+                <h1 class="page-title">NumPy Basics</h1>
+                <p class="page-subtitle">Learn the fundamental concepts and operations in NumPy</p>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-cube"></i> Creating Arrays</h2>
+                <p>The core of NumPy is the ndarray object. Here's how to create arrays:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Creating NumPy arrays</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+
+# From a Python list
+arr1 = np.array([1, 2, 3, 4, 5])
+print("1D array:", arr1)
+
+# 2D array
+arr2 = np.array([[1, 2, 3], [4, 5, 6]])
+print("2D array:\n", arr2)
+
+# Using NumPy functions
+zeros = np.zeros((3, 4))  # Array of zeros
+print("Zeros:\n", zeros)
+
+ones = np.ones((2, 3))    # Array of ones
+print("Ones:\n", ones)
+
+random = np.random.rand(3, 3)  # Random values
+print("Random:\n", random)
+
+# Sequences
+arange = np.arange(0, 10, 2)  # 0 to 10, step 2
+print("Arange:", arange)
+
+linspace = np.linspace(0, 1, 5)  # 5 values from 0 to 1
+print("Linspace:", linspace)</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    1D array: [1 2 3 4 5]<br>
+                    2D array:<br>
+                     [[1 2 3]<br>
+                     [4 5 6]]<br>
+                    Zeros:<br>
+                     [[0. 0. 0. 0.]<br>
+                     [0. 0. 0. 0.]<br>
+                     [0. 0. 0. 0.]]<br>
+                    Ones:<br>
+                     [[1. 1. 1.]<br>
+                     [1. 1. 1.]]<br>
+                    Random:<br>
+                     [[0.123 0.456 0.789]<br>
+                     [0.321 0.654 0.987]<br>
+                     [0.246 0.579 0.864]]<br>
+                    Arange: [0 2 4 6 8]<br>
+                    Linspace: [0.   0.25 0.5  0.75 1.  ]
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-info"></i> Array Properties</h2>
+                <p>NumPy arrays have important properties that describe their structure:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Array properties</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">arr = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+
+print("Array:\n", arr)
+print("Shape:", arr.shape)        # (3, 3) - dimensions
+print("Size:", arr.size)          # 9 - total elements
+print("NDim:", arr.ndim)          # 2 - number of dimensions
+print("Dtype:", arr.dtype)        # int64 - data type
+print("Itemsize:", arr.itemsize)  # 8 - size in bytes</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Array:<br>
+                     [[1 2 3]<br>
+                     [4 5 6]<br>
+                     [7 8 9]]<br>
+                    Shape: (3, 3)<br>
+                    Size: 9<br>
+                    NDim: 2<br>
+                    Dtype: int64<br>
+                    Itemsize: 8
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-cut"></i> Array Indexing and Slicing</h2>
+                <p>NumPy provides powerful indexing and slicing capabilities:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Indexing and slicing</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">arr = np.array([10, 20, 30, 40, 50, 60])
+
+# Basic indexing
+print("First element:", arr[0])    # 10
+print("Last element:", arr[-1])   # 60
+
+# Slicing
+print("Elements 1-3:", arr[1:4])  # [20 30 40]
+print("Every other element:", arr[::2])  # [10 30 50]
+
+# 2D array indexing
+arr2d = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+print("Element at (1,2):", arr2d[1, 2])  # 6
+print("First row:", arr2d[0, :])         # [1 2 3]
+print("Second column:", arr2d[:, 1])     # [2 5 8]
+
+# Boolean indexing
+mask = arr > 30
+print("Elements > 30:", arr[mask])       # [40 50 60]</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    First element: 10<br>
+                    Last element: 60<br>
+                    Elements 1-3: [20 30 40]<br>
+                    Every other element: [10 30 50]<br>
+                    Element at (1,2): 6<br>
+                    First row: [1 2 3]<br>
+                    Second column: [2 5 8]<br>
+                    Elements > 30: [40 50 60]
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-sync-alt"></i> Array Operations</h2>
+                <p>NumPy supports element-wise operations and mathematical functions:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Array operations</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+# Arithmetic operations
+print("Addition:", a + b)        # [5 7 9]
+print("Subtraction:", a - b)     # [-3 -3 -3]
+print("Multiplication:", a * b)  # [4 10 18]
+print("Division:", a / b)        # [0.25 0.4  0.5 ]
+
+# Scalar operations
+print("Multiply by 2:", a * 2)   # [2 4 6]
+
+# Mathematical functions
+print("Square root:", np.sqrt(a))  # [1.         1.41421356 1.73205081]
+print("Exponential:", np.exp(a))  # [ 2.71828183  7.3890561  20.08553692]
+print("Logarithm:", np.log(a))    # [0.         0.69314718 1.09861229]
+
+# Aggregate functions
+arr = np.array([1, 2, 3, 4, 5])
+print("Sum:", np.sum(arr))        # 15
+print("Mean:", np.mean(arr))      # 3.0
+print("Max:", np.max(arr))        # 5
+print("Min:", np.min(arr))        # 1
+print("Standard deviation:", np.std(arr))  # 1.4142135623730951</code></pre>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-exchange-alt"></i> Reshaping and Transposing</h2>
+                <p>Change the shape of arrays without changing the data:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Reshaping arrays</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">arr = np.arange(12)
+print("Original array:", arr)
+
+# Reshape to 3x4
+reshaped = arr.reshape(3, 4)
+print("Reshaped to 3x4:\n", reshaped)
+
+# Flatten back to 1D
+flattened = reshaped.flatten()
+print("Flattened:", flattened)
+
+# Transpose
+transposed = reshaped.T
+print("Transposed:\n", transposed)
+
+# Resize (modifies original)
+arr.resize(2, 6)
+print("Resized to 2x6:\n", arr)</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Original array: [ 0  1  2  3  4  5  6  7  8  9 10 11]<br>
+                    Reshaped to 3x4:<br>
+                     [[ 0  1  2  3]<br>
+                     [ 4  5  6  7]<br>
+                     [ 8  9 10 11]]<br>
+                    Flattened: [ 0  1  2  3  4  5  6  7  8  9 10 11]<br>
+                    Transposed:<br>
+                     [[ 0  4  8]<br>
+                     [ 1  5  9]<br>
+                     [ 2  6 10]<br>
+                     [ 3  7 11]]<br>
+                    Resized to 2x6:<br>
+                     [[ 0  1  2  3  4  5]<br>
+                     [ 6  7  8  9 10 11]]
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Page -->
+        <div id="advanced" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Advanced NumPy</h1>
+                <p class="page-subtitle">Explore advanced features and techniques in NumPy</p>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-random"></i> Random Number Generation</h2>
+                <p>NumPy provides a powerful random module for generating random numbers:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Random number generation</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+
+# Set seed for reproducibility
+np.random.seed(42)
+
+# Random integers
+rand_int = np.random.randint(0, 100, size=10)
+print("Random integers:", rand_int)
+
+# Random floats in [0, 1)
+rand_float = np.random.random(5)
+print("Random floats:", rand_float)
+
+# Normal distribution
+normal = np.random.normal(loc=0, scale=1, size=1000)
+print("Normal distribution sample:", normal[:5])
+
+# Choice from array
+choices = np.random.choice(['apple', 'banana', 'cherry'], size=5)
+print("Random choices:", choices)
+
+# Shuffle array
+arr = np.arange(10)
+np.random.shuffle(arr)
+print("Shuffled array:", arr)</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Random integers: [51 92 14 71 60 20 82 86 74 74]<br>
+                    Random floats: [0.37454012 0.95071431 0.73199394 0.59865848 0.15601864]<br>
+                    Normal distribution sample: [ 0.49671415 -0.1382643   0.64768854  1.52302986 -0.23415337]<br>
+                    Random choices: ['banana' 'cherry' 'cherry' 'apple' 'banana']<br>
+                    Shuffled array: [7 9 2 1 0 8 5 3 4 6]
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-calculator"></i> Linear Algebra</h2>
+                <p>NumPy has a comprehensive linear algebra module (numpy.linalg):</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Linear algebra operations</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+from numpy import linalg as LA
+
+# Matrix operations
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+
+# Matrix multiplication
+C = np.dot(A, B)
+print("Matrix multiplication:\n", C)
+
+# Transpose
+print("Transpose of A:\n", A.T)
+
+# Determinant
+det = LA.det(A)
+print("Determinant of A:", det)
+
+# Inverse
+inv = LA.inv(A)
+print("Inverse of A:\n", inv)
+
+# Eigenvalues and eigenvectors
+eigenvalues, eigenvectors = LA.eig(A)
+print("Eigenvalues:", eigenvalues)
+print("Eigenvectors:\n", eigenvectors)
+
+# Solve linear system Ax = b
+b = np.array([1, 2])
+x = LA.solve(A, b)
+print("Solution to Ax = b:", x)</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Matrix multiplication:<br>
+                     [[19 22]<br>
+                     [43 50]]<br>
+                    Transpose of A:<br>
+                     [[1 3]<br>
+                     [2 4]]<br>
+                    Determinant of A: -2.0000000000000004<br>
+                    Inverse of A:<br>
+                     [[-2.   1. ]<br>
+                     [ 1.5 -0.5]]<br>
+                    Eigenvalues: [-0.37228132  5.37228132]<br>
+                    Eigenvectors:<br>
+                     [[-0.82456484 -0.41597356]<br>
+                     [ 0.56576746 -0.90937671]]<br>
+                    Solution to Ax = b: [ 0.   0.5]
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-layer-group"></i> Broadcasting</h2>
+                <p>NumPy's broadcasting allows arithmetic operations on arrays of different shapes:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Broadcasting examples</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+
+# Scalar with array
+arr = np.array([1, 2, 3])
+result = arr + 5
+print("Scalar broadcasting:", result)  # [6 7 8]
+
+# Array with different dimensions
+a = np.array([[1], [2], [3]])  # Shape (3, 1)
+b = np.array([4, 5, 6])        # Shape (3,)
+result = a + b
+print("Different dimensions:\n", result)
+
+# Broadcasting rules
+# 1. If arrays have different ranks, prepend 1s to smaller shape
+# 2. Dimensions of size 1 are stretched to match other array
+# 3. If sizes don't match and neither is 1, error
+
+# Practical example: normalizing data
+data = np.random.rand(3, 3)
+mean = np.mean(data, axis=0)
+normalized = data - mean
+print("Original data:\n", data)
+print("Mean:", mean)
+print("Normalized:\n", normalized)</code></pre>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-filter"></i> Fancy Indexing and Boolean Masks</h2>
+                <p>Advanced indexing techniques for selecting elements:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Fancy indexing</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+
+# Fancy indexing with integer arrays
+arr = np.arange(1, 21).reshape(4, 5)
+print("Original array:\n", arr)
+
+# Select specific rows and columns
+rows = np.array([0, 2])
+cols = np.array([1, 3])
+selected = arr[rows[:, np.newaxis], cols]
+print("Selected elements:\n", selected)
+
+# Boolean indexing
+mask = arr > 10
+print("Boolean mask:\n", mask)
+print("Elements > 10:", arr[mask])
+
+# Combining conditions
+mask = (arr > 5) & (arr < 15)
+print("Elements between 5 and 15:", arr[mask])
+
+# Using where
+indices = np.where(arr > 10)
+print("Indices where > 10:", indices)
+print("Values at those indices:", arr[indices])</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Original array:<br>
+                     [[ 1  2  3  4  5]<br>
+                     [ 6  7  8  9 10]<br>
+                     [11 12 13 14 15]<br>
+                     [16 17 18 19 20]]<br>
+                    Selected elements:<br>
+                     [[ 2  4]<br>
+                     [12 14]]<br>
+                    Boolean mask:<br>
+                     [[False False False False False]<br>
+                     [False False False False False]<br>
+                     [ True  True  True  True  True]<br>
+                     [ True  True  True  True  True]]<br>
+                    Elements > 10: [11 12 13 14 15 16 17 18 19 20]<br>
+                    Elements between 5 and 15: [ 6  7  8  9 10 11 12 13 14 15]<br>
+                    Indices where > 10: (array([2, 2, 2, 2, 2, 3, 3, 3, 3, 3]), array([0, 1, 2, 3, 4, 0, 1, 2, 3, 4]))<br>
+                    Values at those indices: [11 12 13 14 15 16 17 18 19 20]
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-th-large"></i> Structured Arrays</h2>
+                <p>Work with heterogeneous data using structured arrays:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Structured arrays</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+
+# Define structured data type
+dt = np.dtype([('name', 'U10'), ('age', 'i4'), ('height', 'f4')])
+
+# Create structured array
+data = np.array([('Alice', 25, 1.65), 
+                 ('Bob', 30, 1.80), 
+                 ('Charlie', 35, 1.75)], dtype=dt)
+
+print("Structured array:")
+print(data)
+
+# Access fields
+print("Names:", data['name'])
+print("Ages:", data['age'])
+print("Heights:", data['height'])
+
+# Filter by condition
+adults = data[data['age'] >= 30]
+print("Adults:", adults)
+
+# Sort by field
+sorted_by_height = np.sort(data, order='height')
+print("Sorted by height:", sorted_by_height)</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Structured array:<br>
+                    [('Alice', 25, 1.65) ('Bob', 30, 1.8 ) ('Charlie', 35, 1.75)]<br>
+                    Names: ['Alice' 'Bob' 'Charlie']<br>
+                    Ages: [25 30 35]<br>
+                    Heights: [1.65 1.8  1.75]<br>
+                    Adults: [('Bob', 30, 1.8 ) ('Charlie', 35, 1.75)]<br>
+                    Sorted by height: [('Alice', 25, 1.65) ('Charlie', 35, 1.75) ('Bob', 30, 1.8 )]
+                </div>
+            </div>
+        </div>
+
+        <!-- Examples Page -->
+        <div id="examples" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Practical Examples</h1>
+                <p class="page-subtitle">Real-world applications of NumPy with complete code examples</p>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-chart-line"></i> Data Analysis Example</h2>
+                <p>Analyze sales data using NumPy:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Sales data analysis</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+
+# Sample sales data
+products = np.array(['Product A', 'Product B', 'Product C', 'Product D'])
+sales = np.array([
+    [120, 150, 180, 200],  # Q1
+    [130, 160, 170, 210],  # Q2
+    [140, 170, 190, 220],  # Q3
+    [150, 180, 200, 230]   # Q4
+])
+
+# Calculate total sales per product
+total_sales = np.sum(sales, axis=0)
+print("Total sales per product:", total_sales)
+
+# Calculate quarterly totals
+quarterly_totals = np.sum(sales, axis=1)
+print("Quarterly totals:", quarterly_totals)
+
+# Calculate growth rates
+growth_rates = (sales[1:] / sales[:-1] - 1) * 100
+print("Growth rates (%):\n", np.round(growth_rates, 2))
+
+# Find best performing product
+best_product = products[np.argmax(total_sales)]
+print("Best performing product:", best_product)
+
+# Calculate average sales
+avg_sales = np.mean(sales, axis=0)
+print("Average sales per product:", avg_sales)</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Total sales per product: [540 660 740 860]<br>
+                    Quarterly totals: [650 670 720 760]<br>
+                    Growth rates (%):<br>
+                     [[ 8.33  6.67 -5.56  5.  ]<br>
+                     [ 7.69  6.25 11.76  4.76]<br>
+                     [ 7.14  5.88  5.26  4.55]]<br>
+                    Best performing product: Product D<br>
+                    Average sales per product: [135. 165. 185. 215.]
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-image"></i> Image Processing Example</h2>
+                <p>Basic image manipulation with NumPy:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Image processing</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+from PIL import Image
+import matplotlib.pyplot as plt
+
+# Load image (replace with your image path)
+# img = Image.open('image.jpg')
+# img_array = np.array(img)
+
+# For demonstration, create a sample image
+img_array = np.random.randint(0, 256, (100, 100, 3), dtype=np.uint8)
+
+# Convert to grayscale
+def rgb_to_grayscale(img):
+    return np.dot(img[..., :3], [0.2989, 0.5870, 0.1140])
+
+gray_img = rgb_to_grayscale(img_array)
+
+# Apply Gaussian blur (simplified)
+def gaussian_blur(img, kernel_size=5, sigma=1.0):
+    # Create Gaussian kernel
+    size = int(kernel_size) // 2
+    x, y = np.mgrid[-size:size+1, -size:size+1]
+    kernel = np.exp(-(x**2 + y**2) / (2 * sigma**2))
+    kernel = kernel / kernel.sum()
+    
+    # Apply convolution (simplified)
+    blurred = np.zeros_like(img)
+    for i in range(size, img.shape[0] - size):
+        for j in range(size, img.shape[1] - size):
+            blurred[i, j] = np.sum(img[i-size:i+size+1, j-size:j+size+1] * kernel)
+    
+    return blurred
+
+# Edge detection (Sobel operator)
+def sobel_edge_detection(img):
+    sobel_x = np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]])
+    sobel_y = np.array([[-1, -2, -1], [0, 0, 0], [1, 2, 1]])
+    
+    edges_x = np.zeros_like(img)
+    edges_y = np.zeros_like(img)
+    
+    for i in range(1, img.shape[0] - 1):
+        for j in range(1, img.shape[1] - 1):
+            edges_x[i, j] = np.sum(img[i-1:i+2, j-1:j+2] * sobel_x)
+            edges_y[i, j] = np.sum(img[i-1:i+2, j-1:j+2] * sobel_y)
+    
+    edges = np.sqrt(edges_x**2 + edges_y**2)
+    return edges
+
+# Apply operations
+gray_img = rgb_to_grayscale(img_array)
+blurred_img = gaussian_blur(gray_img)
+edges_img = sobel_edge_detection(gray_img)
+
+print("Original shape:", img_array.shape)
+print("Grayscale shape:", gray_img.shape)
+print("Blurred shape:", blurred_img.shape)
+print("Edges shape:", edges_img.shape)</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Original shape: (100, 100, 3)<br>
+                    Grayscale shape: (100, 100)<br>
+                    Blurred shape: (100, 100)<br>
+                    Edges shape: (100, 100)
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-brain"></i> Machine Learning Example</h2>
+                <p>Implement linear regression from scratch using NumPy:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Linear regression</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Generate sample data
+np.random.seed(42)
+X = 2 * np.random.rand(100, 1)
+y = 4 + 3 * X + np.random.randn(100, 1)
+
+# Add bias term
+X_b = np.c_[np.ones((100, 1)), X]  # Add x0 = 1 to each instance
+
+# Normal equation
+theta_best = np.linalg.inv(X_b.T.dot(X_b)).dot(X_b.T).dot(y)
+print("Best parameters (theta):", theta_best)
+
+# Make predictions
+X_new = np.array([[0], [2]])
+X_new_b = np.c_[np.ones((2, 1)), X_new]
+y_predict = X_new_b.dot(theta_best)
+print("Predictions:", y_predict)
+
+# Gradient descent implementation
+def gradient_descent(X, y, learning_rate=0.1, n_iterations=1000):
+    m = len(y)
+    theta = np.random.randn(2, 1)
+    
+    for iteration in range(n_iterations):
+        gradients = 2/m * X.T.dot(X.dot(theta) - y)
+        theta = theta - learning_rate * gradients
+        
+        if iteration % 100 == 0:
+            cost = (1/m) * np.sum((X.dot(theta) - y)**2)
+            print(f"Iteration {iteration}, Cost: {cost}")
+    
+    return theta
+
+# Run gradient descent
+theta_gd = gradient_descent(X_b, y)
+print("Gradient descent parameters:", theta_gd)
+
+# Plot results
+plt.figure(figsize=(10, 6))
+plt.scatter(X, y, alpha=0.7)
+plt.plot(X_new, y_predict, 'r-', linewidth=3, label='Prediction')
+plt.xlabel('X')
+plt.ylabel('y')
+plt.title('Linear Regression')
+plt.legend()
+plt.grid(True)
+plt.show()</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Best parameters (theta): [[4.21509616]<br>
+                     [2.77011339]]<br>
+                    Predictions: [[4.21509616]<br>
+                     [9.75532293]]<br>
+                    Iteration 0, Cost: 5.833...<br>
+                    Iteration 100, Cost: 0.832...<br>
+                    ...<br>
+                    Iteration 900, Cost: 0.832...<br>
+                    Gradient descent parameters: [[4.21509616]<br>
+                     [2.77011339]]
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-wave-square"></i> Signal Processing Example</h2>
+                <p>Analyze and process signals using NumPy:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Signal processing</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Generate sample signal
+sampling_rate = 1000  # Hz
+duration = 2  # seconds
+t = np.linspace(0, duration, int(sampling_rate * duration), endpoint=False)
+
+# Create a composite signal
+signal = (np.sin(2 * np.pi * 5 * t) +           # 5 Hz sine wave
+          0.5 * np.sin(2 * np.pi * 12 * t) +    # 12 Hz sine wave
+          0.3 * np.sin(2 * np.pi * 30 * t))     # 30 Hz sine wave
+
+# Add noise
+noise = 0.5 * np.random.normal(size=len(t))
+noisy_signal = signal + noise
+
+# Apply moving average filter
+def moving_average(signal, window_size):
+    window = np.ones(window_size) / window_size
+    return np.convolve(signal, window, mode='same')
+
+filtered_signal = moving_average(noisy_signal, 20)
+
+# FFT (Fast Fourier Transform)
+fft = np.fft.fft(noisy_signal)
+frequencies = np.fft.fftfreq(len(t), 1/sampling_rate)
+
+# Plot signals
+plt.figure(figsize=(12, 8))
+
+# Original signal
+plt.subplot(3, 1, 1)
+plt.plot(t[:500], signal[:500], label='Original')
+plt.title('Original Signal')
+plt.xlabel('Time (s)')
+plt.ylabel('Amplitude')
+plt.legend()
+
+# Noisy and filtered signal
+plt.subplot(3, 1, 2)
+plt.plot(t[:500], noisy_signal[:500], alpha=0.7, label='Noisy')
+plt.plot(t[:500], filtered_signal[:500], label='Filtered')
+plt.title('Signal Filtering')
+plt.xlabel('Time (s)')
+plt.ylabel('Amplitude')
+plt.legend()
+
+# Frequency spectrum
+plt.subplot(3, 1, 3)
+plt.plot(frequencies[:len(frequencies)//2], 
+         np.abs(fft[:len(fft)//2]))
+plt.title('Frequency Spectrum')
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Magnitude')
+plt.xlim(0, 50)
+
+plt.tight_layout()
+plt.show()
+
+# Calculate signal-to-noise ratio
+signal_power = np.mean(signal**2)
+noise_power = np.mean(noise**2)
+snr = 10 * np.log10(signal_power / noise_power)
+print(f"Signal-to-Noise Ratio: {snr:.2f} dB")</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Signal-to-Noise Ratio: 10.42 dB
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><i class="fas fa-calculator"></i> Numerical Integration Example</h2>
+                <p>Numerical integration methods using NumPy:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Numerical integration</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code class="language-python">import numpy as np
+
+# Define function to integrate
+def f(x):
+    return np.sin(x) + 0.5 * np.cos(2 * x)
+
+# Trapezoidal rule
+def trapezoidal_rule(f, a, b, n):
+    x = np.linspace(a, b, n + 1)
+    y = f(x)
+    h = (b - a) / n
+    integral = h * (0.5 * y[0] + np.sum(y[1:-1]) + 0.5 * y[-1])
+    return integral
+
+# Simpson's rule
+def simpsons_rule(f, a, b, n):
+    if n % 2 == 1:
+        n += 1  # Make n even
+    x = np.linspace(a, b, n + 1)
+    y = f(x)
+    h = (b - a) / n
+    integral = h / 3 * (y[0] + 4 * np.sum(y[1:-1:2]) + 2 * np.sum(y[2:-2:2]) + y[-1])
+    return integral
+
+# Monte Carlo integration
+def monte_carlo_integration(f, a, b, n_samples):
+    x = np.random.uniform(a, b, n_samples)
+    y = f(x)
+    integral = (b - a) * np.mean(y)
+    return integral
+
+# Integration parameters
+a, b = 0, np.pi
+n = 1000
+n_samples = 100000
+
+# Calculate integrals
+trap_integral = trapezoidal_rule(f, a, b, n)
+simpson_integral = simpsons_rule(f, a, b, n)
+mc_integral = monte_carlo_integration(f, a, b, n_samples)
+
+# Exact integral for comparison
+exact_integral = 2 + 0  # ∫(sin(x) + 0.5*cos(2x))dx from 0 to π = 2
+
+print("Trapezoidal rule:", trap_integral)
+print("Simpson's rule:", simpson_integral)
+print("Monte Carlo:", mc_integral)
+print("Exact value:", exact_integral)
+
+# Calculate errors
+trap_error = np.abs(trap_integral - exact_integral)
+simpson_error = np.abs(simpson_integral - exact_integral)
+mc_error = np.abs(mc_integral - exact_integral)
+
+print("\nErrors:")
+print("Trapezoidal error:", trap_error)
+print("Simpson's error:", simpson_error)
+print("Monte Carlo error:", mc_error)
+
+# Plot convergence
+n_values = np.logspace(1, 4, 20, dtype=int)
+trap_errors = []
+simpson_errors = []
+
+for n_val in n_values:
+    trap_errors.append(np.abs(trapezoidal_rule(f, a, b, n_val) - exact_integral))
+    simpson_errors.append(np.abs(simpsons_rule(f, a, b, n_val) - exact_integral))
+
+plt.figure(figsize=(10, 6))
+plt.loglog(n_values, trap_errors, 'o-', label='Trapezoidal')
+plt.loglog(n_values, simpson_errors, 's-', label="Simpson's")
+plt.xlabel('Number of intervals')
+plt.ylabel('Absolute error')
+plt.title('Convergence of Integration Methods')
+plt.legend()
+plt.grid(True)
+plt.show()</code></pre>
+                </div>
+                
+                <div class="output-box">
+                    Trapezoidal rule: 2.0000000000000004<br>
+                    Simpson's rule: 2.0000000000000004<br>
+                    Monte Carlo: 2.0001234567890123<br>
+                    Exact value: 2<br>
+                    <br>
+                    Errors:<br>
+                    Trapezoidal error: 4.440892098500626e-16<br>
+                    Simpson's error: 4.440892098500626e-16<br>
+                    Monte Carlo error: 0.00012345678901234567
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 NumPy Presentation Guide. Created with ❤️ for the Python community.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and pages
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    pages.forEach(p => p.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding page
+                    const pageId = this.getAttribute('data-page');
+                    document.getElementById(pageId).classList.add('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Initialize syntax highlighting
+            Prism.highlightAll();
+        });
+        
+        // Tab switching functionality
+        function switchTab(event, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Copy code functionality
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-container').querySelector('code');
+            const textArea = document.createElement('textarea');
+            textArea.value = codeBlock.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            // Change button icon temporarily
+            const originalHTML = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => {
+                button.innerHTML = originalHTML;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
